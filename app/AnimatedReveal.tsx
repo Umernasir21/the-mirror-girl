@@ -7,10 +7,12 @@ export function AnimatedReveal({
   children,
   delay = 0,
   className = "",
+  style = {},
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -22,6 +24,7 @@ export function AnimatedReveal({
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 1, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
+      style={style}
     >
       {children}
     </motion.div>
